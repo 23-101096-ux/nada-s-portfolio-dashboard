@@ -11,6 +11,7 @@ import Categories from "./pages/Categories";
 import Tools from "./pages/Tools";
 import Gallery from "./pages/Gallery";
 import Faq from "./pages/Faq";
+import Privacy from "./pages/Privacy";
 import ComingSoon from "./components/Shared/ComingSoon";
 import "./components/Shared/Dashboard.css";
 
@@ -34,7 +35,7 @@ function Routing() {
               <Route path="tools" element={<Tools />} />
               <Route path="gallery" element={<Gallery />} />
               <Route path="faq" element={<Faq />} />
-              <Route path="privacy" element={<ComingSoon name="Privacy & Policy" />} />
+              <Route path="privacy" element={<Privacy />} />
               <Route path="messages" element={<ComingSoon name="Messages" />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
