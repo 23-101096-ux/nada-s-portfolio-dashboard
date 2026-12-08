@@ -8,6 +8,7 @@ import Overview from "./pages/Overview";
 import Projects from "./pages/Projects";
 import ProjectEditor from "./pages/ProjectEditor";
 import Categories from "./pages/Categories";
+import Tools from "./pages/Tools";
 import ComingSoon from "./components/Shared/ComingSoon";
 import "./components/Shared/Dashboard.css";
 
@@ -28,7 +29,7 @@ function Routing() {
               <Route path="projects/new" element={<ProjectEditor />} />
               <Route path="projects/:id" element={<ProjectEditor />} />
               <Route path="categories" element={<Categories />} />
-              <Route path="tools" element={<ComingSoon name="Tools" />} />
+              <Route path="tools" element={<Tools />} />
               <Route path="gallery" element={<ComingSoon name="Gallery" />} />
               <Route path="faq" element={<ComingSoon name="FAQ" />} />
               <Route path="privacy" element={<ComingSoon name="Privacy & Policy" />} />

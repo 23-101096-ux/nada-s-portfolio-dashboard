@@ -91,6 +91,7 @@ a.stat:hover { border-color: var(--lime); transform: translateY(-3px); backgroun
 .thumb { display: block; object-fit: cover; border-radius: 8px; background: var(--panel2); border: 1px solid var(--line); }
 .thumb--empty { border-style: dashed; }
 .thumb--bad { display: inline-grid; place-items: center; color: var(--bad); border-color: var(--bad); font-weight: 500; }
+.thumb--light { object-fit: contain; padding: 7px; background: #ecece6; border-color: #ecece6; }
 .thumb--icon { object-fit: contain; padding: 7px; background: var(--lime); border-color: var(--lime); }
 .state { padding: 2.4rem 1rem; text-align: center; color: var(--mute); border: 1px dashed var(--line2); border-radius: 14px; }
 
