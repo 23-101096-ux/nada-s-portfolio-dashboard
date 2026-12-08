@@ -1,0 +1,42 @@
+import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider } from "./components/Shared/AuthContext";
+import { ToastProvider } from "./components/Shared/Toast";
+import Layout from "./components/Shared/Layout";
+import ProtectedRoute from "./components/Shared/ProtectedRoute";
+import Login from "./pages/Login";
+import Overview from "./pages/Overview";
+import ComingSoon from "./components/Shared/ComingSoon";
+import "./components/Shared/Dashboard.css";
+
+/*
+  ALL THE PAGES OF THE DASHBOARD  (one <Route> per page)
+  To add a page: make pages/MyPage.js, add a <Route> here, and a line in NAV inside components/Shared/Layout.jsx.
+*/
+function Routing() {
+  return (
+    <HashRouter>
+      <ToastProvider>
+        <AuthProvider>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+              <Route index element={<Overview />} />
+              <Route path="projects" element={<ComingSoon name="Projects" />} />
+              <Route path="projects/new" element={<ComingSoon name="New project" />} />
+              <Route path="projects/:id" element={<ComingSoon name="Project editor" />} />
+              <Route path="categories" element={<ComingSoon name="Categories" />} />
+              <Route path="tools" element={<ComingSoon name="Tools" />} />
+              <Route path="gallery" element={<ComingSoon name="Gallery" />} />
+              <Route path="faq" element={<ComingSoon name="FAQ" />} />
+              <Route path="privacy" element={<ComingSoon name="Privacy & Policy" />} />
+              <Route path="messages" element={<ComingSoon name="Messages" />} />
+            </Route>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </AuthProvider>
+      </ToastProvider>
+    </HashRouter>
+  );
+}
+
+export default Routing;
