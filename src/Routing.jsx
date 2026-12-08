@@ -6,6 +6,7 @@ import ProtectedRoute from "./components/Shared/ProtectedRoute";
 import Login from "./pages/Login";
 import Overview from "./pages/Overview";
 import Projects from "./pages/Projects";
+import ProjectEditor from "./pages/ProjectEditor";
 import ComingSoon from "./components/Shared/ComingSoon";
 import "./components/Shared/Dashboard.css";
 
@@ -23,8 +24,8 @@ function Routing() {
             <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
               <Route index element={<Overview />} />
               <Route path="projects" element={<Projects />} />
-              <Route path="projects/new" element={<ComingSoon name="New project" />} />
-              <Route path="projects/:id" element={<ComingSoon name="Project editor" />} />
+              <Route path="projects/new" element={<ProjectEditor />} />
+              <Route path="projects/:id" element={<ProjectEditor />} />
               <Route path="categories" element={<ComingSoon name="Categories" />} />
               <Route path="tools" element={<ComingSoon name="Tools" />} />
               <Route path="gallery" element={<ComingSoon name="Gallery" />} />
