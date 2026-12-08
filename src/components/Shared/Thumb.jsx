@@ -1,7 +1,15 @@
+import { useState } from "react";
 import { imgSrc } from "./utils";
 
-/* a small picture inside a table row */
-export default function Thumb({ src, alt = "", size = 44 }) {
-  if (!src) return <span className="thumb thumb--empty" style={{ width: size, height: size }} />;
-  return <img className="thumb" src={imgSrc(src)} alt={alt} style={{ width: size, height: size }} loading="lazy" onError={(e) => { e.currentTarget.style.opacity = 0.25; }} />;
+/*
+  A small picture inside a table row.
+  icon = true for dark line icons: they get a light lime background so they can be seen.
+  If the picture file does not exist, a dashed box with "?" shows instead (hover it to see the link).
+*/
+export default function Thumb({ src, alt = "", size = 44, icon = false }) {
+  const [bad, setBad] = useState(false);
+  const box = { width: size, height: size };
+  if (!src) return <span className="thumb thumb--empty" style={box} />;
+  if (bad) return <span className="thumb thumb--empty thumb--bad" style={box} title={`Picture not found: ${src}`}>?</span>;
+  return <img className={`thumb${icon ? " thumb--icon" : ""}`} src={imgSrc(src)} alt={alt} style={box} loading="lazy" onError={() => setBad(true)} />;
 }

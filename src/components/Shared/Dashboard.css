@@ -90,6 +90,8 @@ a.stat:hover { border-color: var(--lime); transform: translateY(-3px); backgroun
 .rowact { display: inline-flex; gap: 0.4rem; justify-content: flex-end; }
 .thumb { display: block; object-fit: cover; border-radius: 8px; background: var(--panel2); border: 1px solid var(--line); }
 .thumb--empty { border-style: dashed; }
+.thumb--bad { display: inline-grid; place-items: center; color: var(--bad); border-color: var(--bad); font-weight: 500; }
+.thumb--icon { object-fit: contain; padding: 7px; background: var(--lime); border-color: var(--lime); }
 .state { padding: 2.4rem 1rem; text-align: center; color: var(--mute); border: 1px dashed var(--line2); border-radius: 14px; }
 
 /* ---------- forms ---------- */
@@ -114,7 +116,7 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .switch.is-on { background: var(--lime); border-color: var(--lime); }
 .switch.is-on i { transform: translateX(20px); background: #000; }
 .imgfield { display: grid; grid-template-columns: minmax(0, 1fr) 56px; gap: 0.6rem; align-items: center; }
-.imgfield img, .imgfield__empty { width: 56px; height: 42px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); transition: opacity 0.3s; }
+.imgfield img, .imgfield__empty { width: 56px; height: 42px; object-fit: contain; padding: 3px; border-radius: 8px; border: 1px solid var(--line); background: #e6e6df; transition: opacity 0.3s; }
 .list { display: grid; gap: 0.5rem; justify-items: start; }
 .list__row { display: flex; align-items: center; gap: 0.4rem; width: 100%; }
 .list__img { width: 44px; height: 34px; flex: none; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: var(--panel2); }

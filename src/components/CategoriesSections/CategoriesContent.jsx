@@ -7,7 +7,7 @@ export default function Categories() {
     <CrudPage title="Categories" subtitle="The groups your work is sorted into." table="categories" noun="category"
       searchKeys={["category_name", "category_tag"]}
       columns={[
-        { key: "category_img", label: "", width: 64, render: (r) => <Thumb src={r.category_img} size={48} /> },
+        { key: "category_img", label: "", width: 64, render: (r) => <Thumb src={r.category_img} size={48} icon /> },
         { key: "category_name", label: "Name", render: (r) => <strong>{r.category_name}</strong> },
         { key: "category_tag", label: "Tag" },
         { key: "images", label: "Pictures", render: (r) => (r.images || []).length },
