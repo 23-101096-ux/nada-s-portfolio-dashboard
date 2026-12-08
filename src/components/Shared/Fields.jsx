@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { imgSrc } from "./utils";
+import UploadButton from "./UploadButton";
 
 /* form inputs. Every one takes:  label, value, onChange(newValue), hint?  */
 const Wrap = ({ label, hint, children, full }) => (
@@ -45,12 +46,13 @@ export const SwitchField = ({ label, value, onChange, hint }) => (
 );
 
 /* a link/path to a picture with a live preview */
-export const ImageField = ({ label, value, onChange, hint = "A full link (https://…) or a path from the website's public folder (/projects/x.jpg)", full }) => (
+export const ImageField = ({ label, value, onChange, hint = "Upload a picture, or paste a link (https://…) or a path from the website's public folder (/projects/x.jpg)", full, folder = "uploads" }) => (
   <Wrap label={label} hint={hint} full={full}>
     <div className="imgfield">
       <input className="input" value={value ?? ""} onChange={(e) => onChange(e.target.value)} placeholder="https://… or /projects/…" />
       {value ? <img src={imgSrc(value)} alt="" onError={(e) => { e.currentTarget.style.opacity = 0.2; }} onLoad={(e) => { e.currentTarget.style.opacity = 1; }} /> : <span className="imgfield__empty" />}
     </div>
+    <div><UploadButton folder={folder} className="btn btn--ghost btn--sm" onDone={(u) => onChange(u[0])}>Upload a picture</UploadButton></div>
   </Wrap>
 );
 

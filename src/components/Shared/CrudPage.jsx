@@ -62,7 +62,7 @@ export default function CrudPage({
     <>
       <PageHeader title={title} subtitle={subtitle}>
         {searchKeys.length > 0 && <input className="input input--search" placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} />}
-        {extraHeader}
+        {typeof extraHeader === "function" ? extraHeader(crud) : extraHeader}
         {canCreate && <button type="button" className="btn" onClick={openNew}>+ New {noun}</button>}
       </PageHeader>
 
