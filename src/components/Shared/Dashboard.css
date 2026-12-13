@@ -23,6 +23,7 @@ a { color: inherit; }
 .muted { color: var(--mute); }
 .link { color: var(--lime); text-decoration: none; font-size: 0.9rem; }
 .link:hover { text-decoration: underline; }
+.link--wrap { overflow-wrap: anywhere; }
 
 /* ---------- shell ---------- */
 .shell { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: 100vh; }
@@ -163,6 +164,12 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
   .side { position: fixed; inset: 0 auto 0 0; z-index: 35; width: min(78vw, 280px); transform: translateX(-100%); transition: transform 0.4s var(--ease); }
   .side.is-open { transform: none; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6); }
   .main { padding-top: 4.2rem; }
+  .side { padding-top: 4.4rem; }
+  .savebar { flex-wrap: wrap; gap: 0.6rem; padding: 0.7rem 0.9rem; }
+  .savebar > span, .savebar > p { white-space: nowrap; }
+  .savebar > div { margin-left: auto; }
+  .toasts { left: 1rem; right: 1rem; }
+  .toast { max-width: none; }
   .form { grid-template-columns: minmax(0, 1fr); }
   .input--search { width: 100%; }
   .pagehead__act { width: 100%; }
