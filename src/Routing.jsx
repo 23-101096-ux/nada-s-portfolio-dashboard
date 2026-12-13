@@ -13,6 +13,7 @@ import Gallery from "./pages/Gallery";
 import Faq from "./pages/Faq";
 import Privacy from "./pages/Privacy";
 import Messages from "./pages/Messages";
+import Links from "./pages/Links";
 import "./components/Shared/Dashboard.css";
 
 /*
@@ -37,6 +38,7 @@ function Routing() {
               <Route path="faq" element={<Faq />} />
               <Route path="privacy" element={<Privacy />} />
               <Route path="messages" element={<Messages />} />
+              <Route path="links" element={<Links />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

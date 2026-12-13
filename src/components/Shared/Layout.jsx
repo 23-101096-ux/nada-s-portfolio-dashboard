@@ -15,6 +15,7 @@ const NAV = [
   { group: "Pages" },
   { to: "/faq", label: "FAQ" },
   { to: "/privacy", label: "Privacy & Policy" },
+  { to: "/links", label: "Contact & Links" },
   { group: "Inbox" },
   { to: "/messages", label: "Messages" },
 ];
