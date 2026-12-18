@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../../supabaseClient";
+import OptimizeImages from "../Shared/OptimizeImages.jsx";
 import PageHeader from "../Shared/PageHeader.jsx";
 import StatCard from "../Shared/StatCard.jsx";
 import { fmtDateTime, clip } from "../Shared/utils";
@@ -36,6 +37,8 @@ export default function Overview() {
         {TABLES.map((t) => <StatCard key={t.table} label={t.label} value={counts[t.table]} to={t.to} />)}
         <StatCard label="New messages" value={unread} to="/messages" hint="in the latest 5" />
       </section>
+
+      <OptimizeImages />
 
       <section className="card">
         <div className="card__head"><h2>Latest messages</h2><Link to="/messages" className="link">See all →</Link></div>
