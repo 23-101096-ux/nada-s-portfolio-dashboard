@@ -11,7 +11,15 @@ import { useToast } from "./Toast.jsx";
 */
 const TABLES = ["projects", "categories", "tools", "gallery_imgs", "privacy"];
 const BASE = `${(process.env.REACT_APP_SUPABASE_URL || "").replace(/\/$/, "")}/storage/v1/object/public/${BUCKET}/`;
-const MIN_BYTES = 250 * 1024;
+const MIN_BYTES = 120 * 1024;
+/* the widest each kind of picture is ever shown on the website (pixels) */
+const WIDTHS = {
+  projects: { thumbnail_url: 1600, _: 2000 }, // card pictures 1600, pictures inside a project page 2000
+  gallery_imgs: { _: 1400 },
+  categories: { _: 1000 },
+  tools: { _: 400 },
+  privacy: { _: 400 },
+};
 const mb = (n) => (n / 1048576).toFixed(1);
 
 const walk = (v, fn) => {
@@ -20,7 +28,7 @@ const walk = (v, fn) => {
   if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x, fn)]));
   return v;
 };
-const isBig = (u) => u.startsWith(BASE) && /\.(png|jpe?g)(\?.*)?$/i.test(u);
+const isBig = (u) => u.startsWith(BASE) && /\.(png|jpe?g|webp)(\?.*)?$/i.test(u);
 
 export default function OptimizeImages() {
   const toast = useToast();
@@ -37,9 +45,14 @@ export default function OptimizeImages() {
         if (error) throw error;
         rows[t] = data || [];
       }
-      const urls = new Set();
-      TABLES.forEach((t) => rows[t].forEach((r) => walk(r, (s) => { if (isBig(s)) urls.add(s); return s; })));
-      const list = [...urls];
+      const widthOf = {}; // for every picture: the widest place it is used
+      TABLES.forEach((t) => rows[t].forEach((r) => {
+        Object.entries(r).forEach(([col, val]) => walk(val, (str) => {
+          if (isBig(str)) { const w = (WIDTHS[t] && (WIDTHS[t][col] || WIDTHS[t]._)) || 2000; widthOf[str] = Math.max(widthOf[str] || 0, w); }
+          return str;
+        }));
+      }));
+      const list = Object.keys(widthOf);
       const map = {};
       let before = 0, after = 0, done = 0, skipped = 0, failed = 0;
       for (let i = 0; i < list.length; i++) {
@@ -54,7 +67,7 @@ export default function OptimizeImages() {
           const name = rel.split("/").pop().replace(/^\d{10,}-/, "");
           const folder = rel.includes("/") ? rel.slice(0, rel.lastIndexOf("/")) : "uploads";
           const file = new File([blob], name, { type: blob.type || (/\.png$/i.test(name) ? "image/png" : "image/jpeg") });
-          const light = await toWebp(file);
+          const light = await toWebp(file, { maxWidth: widthOf[u] });
           if (light === file) { skipped++; continue; }
           const newUrl = await uploadImage(light, folder);
           map[u] = newUrl; before += blob.size; after += light.size; done++;
@@ -87,7 +100,7 @@ export default function OptimizeImages() {
     <section className="card">
       <div className="card__head"><h2>Make the website faster</h2></div>
       <p className="muted" style={{ margin: "0 0 1rem" }}>
-        Turns your big PNG/JPG pictures into light WebP copies (same look, much smaller) and points the website to them.
+        Turns your big pictures into light WebP copies sized for where the website shows them (same look, much smaller) and points the website to them.
         New uploads are made light automatically. Your old files stay safe in Supabase.
       </p>
       <button className="btn" disabled={!!busy} onClick={run}>{busy || "Make pictures faster"}</button>

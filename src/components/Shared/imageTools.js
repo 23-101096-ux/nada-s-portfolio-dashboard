@@ -1,17 +1,20 @@
 /*
   Makes a picture light for the website without visible loss:
-  PNG / JPG  →  WebP (quality 95), and nothing bigger than 2400px on its longest side.
-  SVG, GIF and pictures that are already WebP are left alone. If the new file would not be
-  clearly smaller, the original is kept.
+  PNG / JPG  →  WebP (quality 95), and never wider than `maxWidth` pixels
+  (the width the website really shows it at, so no visitor downloads pixels nobody sees).
+  SVG and GIF are left alone. A WebP is only touched if it is wider than `maxWidth`.
+  If the new file would not be clearly smaller, the original is kept.
 */
-export const MAX_EDGE = 2400;
 export const QUALITY = 0.95;
+export const DEFAULT_WIDTH = 2000;
 
-export async function toWebp(file, { maxEdge = MAX_EDGE, quality = QUALITY } = {}) {
+export async function toWebp(file, { maxWidth = DEFAULT_WIDTH, quality = QUALITY } = {}) {
   try {
-    if (!/^image\/(png|jpe?g)$/i.test(file.type)) return file;
+    const isWebp = file.type === "image/webp";
+    if (!isWebp && !/^image\/(png|jpe?g)$/i.test(file.type)) return file;
     const bmp = await createImageBitmap(file);
-    const k = Math.min(1, maxEdge / Math.max(bmp.width, bmp.height));
+    const k = Math.min(1, maxWidth / bmp.width);
+    if (isWebp && k >= 0.97) { if (bmp.close) bmp.close(); return file; } // already light and small enough
     const w = Math.max(1, Math.round(bmp.width * k));
     const h = Math.max(1, Math.round(bmp.height * k));
     const cv = document.createElement("canvas");
